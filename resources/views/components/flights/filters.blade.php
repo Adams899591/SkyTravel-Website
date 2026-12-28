@@ -4,15 +4,15 @@
     $stopOptions = ['any' => 'Any', '0' => 'Direct Only', '1' => '1 Stop', '2' => '2+ Stops'];
 @endphp
 
-<aside x-data="{ open: false }" class="self-start lg:sticky lg:top-24">
+<aside x-data="{ open: false }" class="min-w-0 self-start lg:sticky lg:top-24">
     <button type="button" x-on:click="open = ! open"
-            class="flex w-full items-center justify-between rounded-2xl border border-[#2f7bff]/50 bg-[#08266b]/60 px-5 py-3 font-semibold lg:hidden">
+            class="flex w-full items-center justify-between rounded-2xl border border-[#2f7bff]/50 bg-[#08266b]/60 px-5 py-3 font-semibold md:hidden">
         <span class="flex items-center gap-2"><x-flights.icon name="filter" class="size-5" /> Filters @if ($activeCount) <span class="rounded-full bg-[#1e5bff] px-2 text-xs">{{ $activeCount }}</span> @endif</span>
         <x-flights.icon name="chevron-down" class="size-5 transition" x-bind:class="open ? 'rotate-180' : ''" />
     </button>
 
     <div x-bind:class="open ? 'block' : 'hidden'"
-         class="mt-3 rounded-3xl border border-[#2f7bff]/40 bg-[linear-gradient(160deg,rgba(16,58,140,.45),rgba(6,26,78,.8))] p-5 backdrop-blur lg:mt-0 lg:block">
+         class="mt-3 rounded-3xl border border-[#2f7bff]/40 bg-[linear-gradient(160deg,rgba(16,58,140,.45),rgba(6,26,78,.8))] p-5 backdrop-blur md:mt-0 md:block">
 
         <div class="flex items-center justify-between">
             <h2 class="text-xl font-extrabold">Filters</h2>
@@ -21,6 +21,7 @@
             @endif
         </div>
 
+        <div class="md:grid md:grid-cols-3 md:gap-8 lg:block">
         <div class="mt-4 border-t border-white/10 pt-4">
             <h3 class="font-semibold">Airlines</h3>
             <div class="mt-3 space-y-2.5">
@@ -36,7 +37,7 @@
             </div>
         </div>
 
-        <div class="mt-5 border-t border-white/10 pt-4">
+        <div class="mt-5 border-t border-white/10 pt-4 md:mt-4 lg:mt-5">
             <h3 class="font-semibold">Stops</h3>
             <div class="mt-3 space-y-2.5">
                 @foreach ($stopOptions as $value => $text)
@@ -49,7 +50,7 @@
         </div>
 
         @if ($priceMax > $priceMin)
-            <div class="mt-5 border-t border-white/10 pt-4">
+            <div class="mt-5 border-t border-white/10 pt-4 md:mt-4 lg:mt-5">
                 <div class="flex items-center justify-between">
                     <h3 class="font-semibold">Price Range</h3>
                     <span class="text-sm font-semibold text-[#35b8ff]">Up to ${{ number_format($currentMax) }}</span>
@@ -62,5 +63,6 @@
                 </div>
             </div>
         @endif
+        </div>
     </div>
 </aside>

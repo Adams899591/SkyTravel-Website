@@ -63,7 +63,7 @@
             @endif
         </div>
 
-        <a href="{{ url('/flights/' . $flight->id) }}?passengers={{ $passengers }}"
+        <a href="{{ url('/flights/' . $flight->id) }}?passengers={{ $passengers }}" wire:navigate
            class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[linear-gradient(90deg,#1e5bff,#1e90ff)] px-6 py-3 text-sm font-semibold shadow-[0_0_20px_rgba(30,91,255,.45)] transition hover:brightness-110">
             Book Now <x-flights.icon name="arrow-right" class="size-4" />
         </a>

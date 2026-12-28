@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'paystack' => [
+        'secret'       => env('PAYSTACK_SECRET_KEY'),
+        'public'       => env('PAYSTACK_PUBLIC_KEY'),
+        'usd_ngn_rate' => env('USD_NGN_RATE', 1500),
+    ],
+
 ];
